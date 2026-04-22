@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Background */
+body {
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+}
+
+/* Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: -1;
+}
+
+/* Layout */
+.container {
+    text-align: center;
+    padding: 30px;
+}
+
+/* Search */
+.search-box input {
+    padding: 10px;
+    width: 250px;
+    border-radius: 20px;
+    border: none;
+}
+
+.search-box button {
+    padding: 10px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 10px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.main {
+    width: 280px;
+}
+
+.cards-row {
+    display: flex;
+    justify-content: center;
+}
+
+/* Weather Box */
+.weather-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ICON */
+.icon {
+    width: 100px;
+    height: 100px;
+    position: relative;
+}
+
+/* ☀️ Sun */
+.sun {
+    width: 60px;
+    height: 60px;
+    background: yellow;
+    border-radius: 50%;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    box-shadow: 0 0 30px yellow;
+    animation: rotateSun 6s linear infinite;
+}
+
+@keyframes rotateSun {
+    100% { transform: rotate(360deg); }
+}
+
+/* ☁️ Cloud */
+.cloud {
+    width: 70px;
+    height: 40px;
+    background: white;
+    border-radius: 50px;
+    position: absolute;
+    top: 30px;
+    left: 15px;
+    animation: moveCloud 4s ease-in-out infinite alternate;
+}
+
+@keyframes moveCloud {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(10px); }
+}
+
+/* 🌧️ Rain */
+.rain::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 15px;
+    background: lightblue;
+    left: 50%;
+    top: 70px;
+    animation: rainDrop 0.5s linear infinite;
+}
+
+@keyframes rainDrop {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(20px); opacity: 0; }
+}
